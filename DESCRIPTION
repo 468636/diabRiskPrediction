@@ -1,0 +1,23 @@
+Package: diabRiskPrediction
+Type: Package
+Title: Binary Prediction of Diabetes Status from CDC Health Indicators
+Version: 0.1.0
+Authors@R:
+    person("Yihan", "Ma", email = "yihan.ma24@student.xjtlu.edu.cn", role = c("aut", "cre"))
+Description: diabRiskPrediction predicts whether an individual has diabetes
+    (including prediabetes) from CDC BRFSS-style health indicators (demographic
+    factors, lifestyle behaviours, and self-reported health history). A
+    pre-trained binary classification model returns the predicted class label
+    together with the positive-class probability.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 3.5.0)
+Imports:
+    stats
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

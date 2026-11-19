@@ -1,0 +1,101 @@
+# diabRiskPrediction
+
+## Overview
+
+`diabRiskPrediction` is an R package that predicts diabetes status
+(prediabetes or diabetes vs. no diabetes) from CDC BRFSS health indicators,
+covering demographic factors, lifestyle behaviours, and self-reported health
+history. It wraps the pre-trained binary classification model developed for
+the BIO215 capstone project and exposes it through a single prediction
+function that takes a `data.frame` of features and returns the class label.
+
+This package mirrors the model deployed in the companion Shiny web app; the
+same trained model object is used in both places.
+
+## Installation
+
+Install the package directly from GitHub with `remotes`:
+
+```r
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+
+remotes::install_github("468636/diabRiskPrediction")
+```
+
+## Usage
+
+Load the package and the bundled model:
+
+```r
+library(diabRiskPrediction)
+
+model <- load_diabetes_model()
+```
+
+The package ships an example feature table for testing:
+
+```r
+example_df <- read.csv(
+  system.file("extdata", "example_input.csv",
+              package = "diabRiskPrediction"),
+  stringsAsFactors = FALSE
+)
+
+results <- predict_diabetes(model, example_df)
+head(results)
+```
+
+The returned table adds two columns:
+
+- `predicted_diabetes_prob`: predicted probability of prediabetes/diabetes;
+- `predicted_diabetes_status`: predicted class, either
+  `"No diabetes"` or `"Prediabetes or diabetes"`.
+
+## Features Used
+
+The model uses the following 21 predictor columns (target `Diabetes_binary`
+is excluded from input):
+
+| Feature | Description |
+|---|---|
+| `HighBP` | 0 = no high blood pressure; 1 = high blood pressure |
+| `HighChol` | 0 = no high cholesterol; 1 = high cholesterol |
+| `CholCheck` | 0 = no cholesterol check in past 5 years; 1 = checked |
+| `BMI` | Body Mass Index (integer) |
+| `Smoker` | 1 = smoked at least 100 cigarettes in lifetime; 0 = otherwise |
+| `Stroke` | 1 = ever told had a stroke; 0 = otherwise |
+| `HeartDiseaseorAttack` | 1 = coronary heart disease or myocardial infarction; 0 = otherwise |
+| `PhysActivity` | 1 = physical activity in past 30 days (excluding job); 0 = otherwise |
+| `Fruits` | 1 = consumes fruit at least once daily; 0 = otherwise |
+| `Veggies` | 1 = consumes vegetables at least once daily; 0 = otherwise |
+| `HvyAlcoholConsump` | 1 = heavy alcohol consumption; 0 = otherwise |
+| `AnyHealthcare` | 1 = has any health care coverage; 0 = otherwise |
+| `NoDocbcCost` | 1 = unable to see a doctor because of cost in past 12 months; 0 = otherwise |
+| `GenHlth` | General health rating (1 = excellent to 5 = poor) |
+| `MentHlth` | Days of poor mental health in past 30 days (0–30) |
+| `PhysHlth` | Days of poor physical health in past 30 days (0–30) |
+| `DiffWalk` | 1 = serious difficulty walking or climbing stairs; 0 = otherwise |
+| `Sex` | 0 = female; 1 = male |
+| `Age` | Age category (1 = 18–24 … 13 = 80 or older) |
+| `Education` | Education level category (1–6) |
+| `Income` | Income category (1 = less than \$10k … 8 = \$75k or more) |
+
+## Model Performance
+
+> Performance figures, ROC/PRC curves, feature importance and SHAP plots will
+> be inserted here once the final trained model and evaluation results are
+> supplied by the ML modeller.
+
+<!-- TODO: paste ROC and PRC figures from man/figures/ and report AUROC, AUPRC, accuracy after final model evaluation. -->
+
+## Dataset
+
+Source: CDC Diabetes Health Indicators (BRFSS 2014), UCI Machine Learning
+Repository, DOI: 10.24432/C53919.
+Kaggle: https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset
+
+## License
+
+This package is released under the MIT License.
