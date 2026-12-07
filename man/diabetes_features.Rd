@@ -2,12 +2,14 @@
 % Please edit documentation in R/main.R
 \name{diabetes_features}
 \alias{diabetes_features}
-\title{Expected predictor columns of the diabetes model}
+\title{Predictor columns used by the final Model C workflow}
 \usage{
 diabetes_features()
 }
 \description{
-Character vector listing the 21 feature columns, in training order, that the
-bundled model expects. The binary target \code{Diabetes_binary} is excluded.
+Character vector of the 18 features retained by the final XGBoost Model C
+workflow, in training order. Three original BRFSS columns
+(\code{CholCheck}, \code{AnyHealthcare}, \code{NoDocbcCost}) are not used by the model but
+must still be present (filled with 0) when calling the workflow's forge step.
 }
 \keyword{internal}

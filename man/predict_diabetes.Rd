@@ -4,31 +4,31 @@
 \alias{predict_diabetes}
 \title{Predict diabetes status from a feature table}
 \usage{
-predict_diabetes(model, feature_df, positive_threshold = 0.5)
+predict_diabetes(model, feature_df, positive_threshold = load_threshold())
 }
 \arguments{
-\item{model}{A fitted binary classification model loaded via
+\item{model}{A fitted tidymodels workflow loaded via
 \code{load_diabetes_model()}.}
 
-\item{feature_df}{A data frame containing the 21 predictor columns listed
-in the package documentation. No target column is required.}
+\item{feature_df}{A data frame containing the 18 predictor columns listed in
+the package documentation. The three placeholder columns may be omitted;
+they are filled with 0 automatically.}
 
-\item{positive_threshold}{Numeric threshold in \verb{[0, 1]} on the predicted
-positive-class probability above which an individual is called
-\code{"Prediabetes or diabetes"}. Defaults to \code{0.5}.}
+\item{positive_threshold}{Numeric cutoff on the predicted positive-class
+probability. Defaults to the bundled F1-maximising threshold (0.235).}
 }
 \value{
 The input \code{feature_df} with two added columns:
-\code{predicted_diabetes_prob} (numeric, probability of prediabetes/diabetes)
-and \code{predicted_diabetes_status} (\code{"No diabetes"} or
+\code{predicted_diabetes_prob} (numeric, probability of the diabetes positive
+class) and \code{predicted_diabetes_status} (\code{"No diabetes"} or
 \code{"Prediabetes or diabetes"}).
 }
 \description{
-Apply the package's pre-trained binary classifier to a data frame of CDC
-health indicators. The function returns the predicted class label
-(\code{"No diabetes"} or \code{"Prediabetes or diabetes"}) as required for a
-classification deliverable; the positive-class probability is attached as an
-auxiliary column.
+Apply the bundled final XGBoost Model C workflow to a data frame of BRFSS
+health indicators. The positive class corresponds to reported diabetes
+(original BRFSS label 2); prediabetes and no-diabetes records are the
+negative class. Predictions use the F1-maximising cutoff (0.235), not the
+default 0.5.
 }
 \examples{
 \dontrun{

@@ -2,15 +2,16 @@
 
 ## Overview
 
-`diabRiskPrediction` is an R package that predicts diabetes status
-(prediabetes or diabetes vs. no diabetes) from CDC BRFSS health indicators,
-covering demographic factors, lifestyle behaviours, and self-reported health
-history. It wraps the pre-trained binary classification model developed for
-the BIO215 capstone project and exposes it through a single prediction
-function that takes a `data.frame` of features and returns the class label.
+`diabRiskPrediction` is an R package that predicts diabetes status (reported
+diabetes vs. no diabetes/prediabetes) from CDC BRFSS 2015 health indicators.
+It wraps the final **XGBoost Model C** tidymodels workflow developed for the
+BIO215 capstone project — the same trained model deployed in the companion
+Shiny web application.
 
-This package mirrors the model deployed in the companion Shiny web app; the
-same trained model object is used in both places.
+The package exposes one prediction function: it takes a `data.frame` of
+features and returns the predicted class label together with the
+positive-class probability. The decision cutoff (0.235) was selected by
+maximising pooled out-of-fold F1.
 
 ## Installation
 
@@ -26,7 +27,7 @@ remotes::install_github("468636/diabRiskPrediction")
 
 ## Usage
 
-Load the package and the bundled model:
+Load the package and the bundled workflow:
 
 ```r
 library(diabRiskPrediction)
@@ -49,52 +50,96 @@ head(results)
 
 The returned table adds two columns:
 
-- `predicted_diabetes_prob`: predicted probability of prediabetes/diabetes;
+- `predicted_diabetes_prob`: predicted probability of the diabetes positive
+  class;
 - `predicted_diabetes_status`: predicted class, either
   `"No diabetes"` or `"Prediabetes or diabetes"`.
 
 ## Features Used
 
-The model uses the following 21 predictor columns (target `Diabetes_binary`
-is excluded from input):
+The final Model C workflow retains 18 predictors. Three original BRFSS columns
+(`CholCheck`, `AnyHealthcare`, `NoDocbcCost`) are not used by the model; they
+are filled with 0 automatically when absent.
 
 | Feature | Description |
 |---|---|
+| `Age` | Age category (1 = 18–24 … 13 = 80 or older) |
+| `Sex` | 0 = female; 1 = male |
+| `Education` | Education level category (1–6) |
+| `Income` | Income category (1 = less than \$10k … 8 = \$75k or more) |
+| `BMI` | Body Mass Index (integer) |
 | `HighBP` | 0 = no high blood pressure; 1 = high blood pressure |
 | `HighChol` | 0 = no high cholesterol; 1 = high cholesterol |
-| `CholCheck` | 0 = no cholesterol check in past 5 years; 1 = checked |
-| `BMI` | Body Mass Index (integer) |
-| `Smoker` | 1 = smoked at least 100 cigarettes in lifetime; 0 = otherwise |
 | `Stroke` | 1 = ever told had a stroke; 0 = otherwise |
 | `HeartDiseaseorAttack` | 1 = coronary heart disease or myocardial infarction; 0 = otherwise |
+| `GenHlth` | General health rating (1 = excellent to 5 = poor) |
+| `MentHlth` | Days of poor mental health in past 30 days (0–30) |
+| `PhysHlth` | Days of poor physical health in past 30 days (0–30) |
+| `Smoker` | 1 = smoked at least 100 cigarettes in lifetime; 0 = otherwise |
 | `PhysActivity` | 1 = physical activity in past 30 days (excluding job); 0 = otherwise |
 | `Fruits` | 1 = consumes fruit at least once daily; 0 = otherwise |
 | `Veggies` | 1 = consumes vegetables at least once daily; 0 = otherwise |
 | `HvyAlcoholConsump` | 1 = heavy alcohol consumption; 0 = otherwise |
-| `AnyHealthcare` | 1 = has any health care coverage; 0 = otherwise |
-| `NoDocbcCost` | 1 = unable to see a doctor because of cost in past 12 months; 0 = otherwise |
-| `GenHlth` | General health rating (1 = excellent to 5 = poor) |
-| `MentHlth` | Days of poor mental health in past 30 days (0–30) |
-| `PhysHlth` | Days of poor physical health in past 30 days (0–30) |
 | `DiffWalk` | 1 = serious difficulty walking or climbing stairs; 0 = otherwise |
-| `Sex` | 0 = female; 1 = male |
-| `Age` | Age category (1 = 18–24 … 13 = 80 or older) |
-| `Education` | Education level category (1–6) |
-| `Income` | Income category (1 = less than \$10k … 8 = \$75k or more) |
 
 ## Model Performance
 
-> Performance figures, ROC/PRC curves, feature importance and SHAP plots will
-> be inserted here once the final trained model and evaluation results are
-> supplied by the ML modeller.
+The final model is XGBoost Model C, evaluated on a held-out 20% test set
+(50,737 records). The classification cutoff 0.2356 maximised pooled
+out-of-fold F1.
 
-<!-- TODO: paste ROC and PRC figures from man/figures/ and report AUROC, AUPRC, accuracy after final model evaluation. -->
+| Metric | Value |
+|---|---:|
+| AUROC | 0.829 |
+| AUPRC | 0.432 |
+| Accuracy | 0.812 |
+| Sensitivity | 0.607 |
+| Specificity | 0.845 |
+| F1 | 0.474 |
+
+**ROC curve**
+
+![ROC curve](man/figures/roc_curve.png)
+
+**Precision–recall curve**
+
+![PRC curve](man/figures/pr_curve.png)
+
+**XGBoost feature importance (gain)**
+
+![Feature importance](man/figures/feature_importance.png)
+
+**SHAP global summary**
+
+![SHAP summary](man/figures/shap_summary.png)
+
+### Model comparison (5-fold cross-validation)
+
+Nested feature sets: Model A (demographics + BMI), Model B (A + cardiovascular
+history), Model C (B + health/lifestyle variables). Each set was fitted with
+both logistic regression and XGBoost.
+
+| Algorithm | Model | AUROC | AUPRC |
+|---|---|---:|---:|
+| Logistic regression | A | 0.7619 | 0.3145 |
+| Logistic regression | B | 0.7985 | 0.3686 |
+| Logistic regression | C | 0.8207 | 0.4034 |
+| XGBoost | A | 0.7725 | 0.3433 |
+| XGBoost | B | 0.8068 | 0.3972 |
+| XGBoost | C | 0.8290 | 0.4325 |
+
+Adding cardiovascular indicators (B − A) raised AUPRC by about 0.054 and
+improved in all 5 paired folds, supporting their incremental predictive value.
 
 ## Dataset
 
-Source: CDC Diabetes Health Indicators (BRFSS 2014), UCI Machine Learning
-Repository, DOI: 10.24432/C53919.
-Kaggle: https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset
+Source: CDC Diabetes Health Indicators, BRFSS 2015, via Kaggle:
+https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset
+
+## Links
+
+- Shiny application: https://yuehanhu0717.shinyapps.io/cardiometabolic-health-explorer/
+- This repository: https://github.com/468636/diabRiskPrediction
 
 ## License
 

@@ -2,18 +2,17 @@
 % Please edit documentation in R/main.R
 \name{load_diabetes_model}
 \alias{load_diabetes_model}
-\title{Load the bundled pre-trained diabetes classifier}
+\title{Load the bundled pre-trained diabetes workflow}
 \usage{
 load_diabetes_model()
 }
 \value{
-A fitted classification model object (e.g. \code{randomForest} or
-\code{glm}) accepted by \link[stats:predict]{stats::predict}.
+A fitted tidymodels \code{workflow} object.
 }
 \description{
-Read the fitted binary classification model stored in
-\code{inst/extdata/diabetes_fit.rds}. The object must be the same trained model
-shipped with the Shiny prediction module.
+Read the fitted tidymodels workflow (final XGBoost Model C) stored in
+\code{inst/extdata/diabetes_fit.rds}. This is the same trained model deployed in
+the companion Shiny application.
 }
 \examples{
 \dontrun{

@@ -2,4 +2,9 @@
 
 export(load_diabetes_model)
 export(predict_diabetes)
+import(hardhat)
+import(parsnip)
+import(recipes)
+import(workflows)
+import(xgboost)
 importFrom(stats,predict)
