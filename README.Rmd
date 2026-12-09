@@ -48,6 +48,10 @@ results <- predict_diabetes(model, example_df)
 head(results)
 ```
 
+The package also ships the expected outputs for this example table in
+`inst/extdata/expected_predictions.csv` (positive-class probability and the
+threshold-based class) for interface testing.
+
 The returned table adds two columns:
 
 - `predicted_diabetes_prob`: predicted probability of the diabetes positive
@@ -85,8 +89,8 @@ are filled with 0 automatically when absent.
 ## Model Performance
 
 The final model is XGBoost Model C, evaluated on a held-out 20% test set
-(50,737 records). The classification cutoff 0.2356 maximised pooled
-out-of-fold F1.
+(50,736 records; 7,069 positives, 13.93%). The classification cutoff 0.235
+maximised pooled out-of-fold F1.
 
 | Metric | Value |
 |---|---:|

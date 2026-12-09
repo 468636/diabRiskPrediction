@@ -7,7 +7,8 @@
 load_diabetes_model()
 }
 \value{
-A fitted tidymodels \code{workflow} object.
+A fitted tidymodels \code{workflow} object whose prediction returns the
+positive-class probability and the threshold-based class.
 }
 \description{
 Read the fitted tidymodels workflow (final XGBoost Model C) stored in

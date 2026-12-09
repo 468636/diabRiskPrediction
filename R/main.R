@@ -43,7 +43,8 @@ placeholder_columns <- function() {
 #' `inst/extdata/diabetes_fit.rds`. This is the same trained model deployed in
 #' the companion Shiny application.
 #'
-#' @return A fitted tidymodels `workflow` object.
+#' @return A fitted tidymodels `workflow` object whose prediction returns the
+#'   positive-class probability and the threshold-based class.
 #' @export
 #'
 #' @examples
@@ -86,15 +87,18 @@ load_threshold <- function() {
 #' @param model A fitted tidymodels workflow loaded via
 #'   `load_diabetes_model()`.
 #' @param feature_df A data frame containing the 18 predictor columns listed in
-#'   the package documentation. The three placeholder columns may be omitted;
-#'   they are filled with 0 automatically.
+#'   the package documentation. Values must be numeric survey codes in their
+#'   valid ranges (see the feature table in the README). The three placeholder
+#'   columns may be omitted; they are filled with 0 automatically.
 #' @param positive_threshold Numeric cutoff on the predicted positive-class
-#'   probability. Defaults to the bundled F1-maximising threshold (0.235).
+#'   probability in `[0, 1]`. Defaults to the bundled F1-maximising threshold
+#'   (0.235).
 #'
 #' @return The input `feature_df` with two added columns:
-#'   `predicted_diabetes_prob` (numeric, probability of the diabetes positive
-#'   class) and `predicted_diabetes_status` (`"No diabetes"` or
-#'   `"Prediabetes or diabetes"`).
+#'   `predicted_diabetes_prob` (numeric, probability in `[0, 1]` of the
+#'   diabetes positive class) and `predicted_diabetes_status`
+#'   (`"No diabetes"` or `"Prediabetes or diabetes"`, assigned when the
+#'   probability reaches `positive_threshold`).
 #'
 #' @export
 #'
