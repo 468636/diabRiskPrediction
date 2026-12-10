@@ -11,6 +11,6 @@ Numeric threshold in \verb{[0, 1]}.
 }
 \description{
 Read the decision threshold stored in \code{inst/extdata/best_threshold.rds},
-selected by maximising pooled out-of-fold F1 (0.235).
+selected by maximising pooled out-of-fold F1 (0.235) on the training data.
 }
 \keyword{internal}

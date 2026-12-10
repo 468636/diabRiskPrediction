@@ -2,18 +2,28 @@
 % Please edit documentation in R/main.R
 \name{predict_diabetes}
 \alias{predict_diabetes}
-\title{Predict diabetes status from a feature table}
+\title{Predict reported diabetes status from a feature table}
 \usage{
-predict_diabetes(model, feature_df, positive_threshold = load_threshold())
+predict_diabetes(
+  model = NULL,
+  feature_df = NULL,
+  positive_threshold = load_threshold()
+)
 }
 \arguments{
 \item{model}{A fitted tidymodels workflow loaded via
-\code{load_diabetes_model()}.}
+\code{load_diabetes_model()}. If omitted, the bundled workflow is loaded
+automatically.}
 
 \item{feature_df}{A data frame containing the 18 predictor columns listed in
 the package documentation. Values must be numeric survey codes in their
 valid ranges (see the feature table in the README). The three placeholder
-columns may be omitted; they are filled with 0 automatically.}
+columns may be omitted; they are filled with 0 automatically. Missing
+or non-finite values are not permitted in the required predictors.
+Binary codes must be 0 or 1; Age 1–13, Education 1–6, Income 1–8,
+GenHlth 1–5, and MentHlth and PhysHlth 0–30 (integer codes).
+BMI must be positive. Duplicate names and existing prediction output
+columns are rejected.}
 
 \item{positive_threshold}{Numeric cutoff on the predicted positive-class
 probability in \verb{[0, 1]}. Defaults to the bundled F1-maximising threshold
@@ -22,25 +32,28 @@ probability in \verb{[0, 1]}. Defaults to the bundled F1-maximising threshold
 \value{
 The input \code{feature_df} with two added columns:
 \code{predicted_diabetes_prob} (numeric, probability in \verb{[0, 1]} of the
-diabetes positive class) and \code{predicted_diabetes_status}
-(\code{"No diabetes"} or \code{"Prediabetes or diabetes"}, assigned when the
-probability reaches \code{positive_threshold}).
+reported-diabetes positive class) and \code{predicted_diabetes_status}
+(\code{"Reported diabetes"} or \code{"No reported diabetes (incl. prediabetes)"},
+positive when probability is greater than or equal to \code{positive_threshold},
+negative otherwise).
 }
 \description{
 Apply the bundled final XGBoost Model C workflow to a data frame of BRFSS
-health indicators. The positive class corresponds to reported diabetes
-(original BRFSS label 2); prediabetes and no-diabetes records are the
-negative class. Predictions use the F1-maximising cutoff (0.235), not the
+health indicators. The positive class corresponds to reported diagnosed
+diabetes (original BRFSS label 2); no-diabetes and prediabetes records are
+the negative class. Predictions use the F1-maximising cutoff (0.235), not the
 default 0.5.
 }
+\details{
+The function can be called either as \code{predict_diabetes(model, feature_df)}
+or, using the default bundled model, as \code{predict_diabetes(feature_df)}
+or \code{predict_diabetes(feature_df = feature_df)}.
+}
 \examples{
-\dontrun{
-model <- load_diabetes_model()
 example_df <- read.csv(
   system.file("extdata", "example_input.csv",
-              package = "diabRiskPrediction"),
+              package = "diabRiskPrediction", mustWork = TRUE),
   stringsAsFactors = FALSE
 )
-predict_diabetes(model, example_df)
-}
+predict_diabetes(example_df)
 }

@@ -2,10 +2,10 @@
 
 ## Overview
 
-`diabRiskPrediction` is an R package that predicts diabetes status (reported
-diabetes vs. no diabetes/prediabetes) from CDC BRFSS 2015 health indicators.
-It wraps the final **XGBoost Model C** tidymodels workflow developed for the
-BIO215 capstone project — the same trained model deployed in the companion
+`diabRiskPrediction` is an R package that predicts reported diabetes status
+(reported diagnosed diabetes vs. no diabetes/prediabetes) from CDC BRFSS 2015
+health indicators. It wraps the final **XGBoost Model C** tidymodels workflow
+developed for the BIO215 capstone project, which is also used by the companion
 Shiny web application.
 
 The package exposes one prediction function: it takes a `data.frame` of
@@ -57,7 +57,9 @@ The returned table adds two columns:
 - `predicted_diabetes_prob`: predicted probability of the diabetes positive
   class;
 - `predicted_diabetes_status`: predicted class, either
-  `"No diabetes"` or `"Prediabetes or diabetes"`.
+  `"Reported diabetes"` or `"No reported diabetes (incl. prediabetes)"`. The
+  positive class is reported diagnosed diabetes (BRFSS label 2); labels 0 and 1
+  (no diabetes and prediabetes) form the negative class.
 
 ## Features Used
 
@@ -89,7 +91,7 @@ are filled with 0 automatically when absent.
 ## Model Performance
 
 The final model is XGBoost Model C, evaluated on a held-out 20% test set
-(50,736 records; 7,069 positives, 13.93%). The classification cutoff 0.235
+(50,737 records; 7,070 positives, 13.93%). The classification cutoff 0.235
 maximised pooled out-of-fold F1.
 
 | Metric | Value |

@@ -7,16 +7,17 @@
 load_diabetes_model()
 }
 \value{
-A fitted tidymodels \code{workflow} object whose prediction returns the
-positive-class probability and the threshold-based class.
+A fitted tidymodels \code{workflow} object. Its prediction returns
+positive-class probabilities; class assignment is performed separately by
+\code{\link[=predict_diabetes]{predict_diabetes()}} using the bundled threshold.
 }
 \description{
 Read the fitted tidymodels workflow (final XGBoost Model C) stored in
-\code{inst/extdata/diabetes_fit.rds}. This is the same trained model deployed in
-the companion Shiny application.
+\code{inst/extdata/diabetes_fit.rds}. This is the fitted model deployed in the
+companion Shiny application. Note that loading the workflow does not apply
+any classification threshold: probability and threshold-based class labels
+are produced by \code{\link[=predict_diabetes]{predict_diabetes()}}.
 }
 \examples{
-\dontrun{
 model <- load_diabetes_model()
-}
 }
