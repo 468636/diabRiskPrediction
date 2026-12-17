@@ -23,6 +23,9 @@ Install the package directly from GitHub with `remotes`:
 
     remotes::install_github("468636/diabRiskPrediction")
 
+R version 4.5 or later is recommended for compatibility with the bundled
+model and its dependencies.
+
 ## Usage
 
 Load the package and the bundled workflow:
@@ -92,7 +95,7 @@ the model; they are filled with 0 automatically when absent.
 </tr>
 <tr class="odd">
 <td><code>BMI</code></td>
-<td>Body Mass Index (integer)</td>
+<td>Body Mass Index (positive numeric value; recorded as an integer in BRFSS)</td>
 </tr>
 <tr class="even">
 <td><code>HighBP</code></td>

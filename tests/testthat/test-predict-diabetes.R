@@ -61,8 +61,9 @@ test_that("threshold outside [0, 1] raises an error", {
 test_that("custom threshold changes the class assignment", {
   low <- predict_diabetes(example_df, positive_threshold = 0.05)
   high <- predict_diabetes(example_df, positive_threshold = 0.50)
-  expect_true(sum(low$predicted_diabetes_status == "Reported diabetes") >=
-              sum(high$predicted_diabetes_status == "Reported diabetes"))
+  expect_equal(sum(low$predicted_diabetes_status == "Reported diabetes"), 3L)
+  expect_equal(sum(high$predicted_diabetes_status == "Reported diabetes"), 0L)
+  expect_equal(low$predicted_diabetes_prob, high$predicted_diabetes_prob)
 })
 
 test_that("invalid survey codes and non-finite values are rejected", {

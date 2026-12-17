@@ -25,6 +25,9 @@ if (!requireNamespace("remotes", quietly = TRUE)) {
 remotes::install_github("468636/diabRiskPrediction")
 ```
 
+R version 4.5 or later is recommended for compatibility with the bundled
+model and its dependencies.
+
 ## Usage
 
 Load the package and the bundled workflow:
@@ -73,7 +76,7 @@ are filled with 0 automatically when absent.
 | `Sex` | 0 = female; 1 = male |
 | `Education` | Education level category (1–6) |
 | `Income` | Income category (1 = less than \$10k … 8 = \$75k or more) |
-| `BMI` | Body Mass Index (integer) |
+| `BMI` | Body Mass Index (positive numeric value; recorded as an integer in BRFSS) |
 | `HighBP` | 0 = no high blood pressure; 1 = high blood pressure |
 | `HighChol` | 0 = no high cholesterol; 1 = high cholesterol |
 | `Stroke` | 1 = ever told had a stroke; 0 = otherwise |

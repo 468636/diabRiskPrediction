@@ -4,11 +4,11 @@ Title: Binary Classification of Reported Diabetes Status from CDC BRFSS Health I
 Version: 0.1.0
 Authors@R:
     person("Yihan", "Ma", email = "yihan.ma24@student.xjtlu.edu.cn", role = c("aut", "cre"))
-Description: diabRiskPrediction classifies reported diabetes status
- (BRFSS label 2 as the positive class; labels 0 and 1 as the negative class)
- from CDC BRFSS 2015 health indicators. It wraps the final XGBoost (Model C)
- tidymodels workflow developed for the BIO215 capstone project. The exported
- prediction function takes a data.frame of features and returns the predicted
+Description: Classifies reported diabetes status (BRFSS label 2 as the
+ positive class; labels 0 and 1 as the negative class) from CDC BRFSS 2015
+ health indicators. The package wraps the final XGBoost (Model C) tidymodels
+ workflow developed for the BIO215 capstone project. The exported prediction
+ function takes a data.frame of features and returns the predicted
  positive-class probability and the threshold-based class label.
 License: MIT + file LICENSE
 Encoding: UTF-8
