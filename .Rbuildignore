@@ -5,3 +5,4 @@
 ^\.RData$
 ^\.github$
 ^\.gitignore$
+^README\.Rmd$
